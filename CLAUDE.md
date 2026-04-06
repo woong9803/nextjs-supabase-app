@@ -48,18 +48,22 @@ npm run lint
 ### Supabase 인증 패턴
 
 **서버 컴포넌트에서 사용자 정보 접근:**
+
 ```typescript
 // lib/supabase/server.ts의 createClient() 활용
 import { createClient } from "@/lib/supabase/server";
 
 export default async function ProtectedPage() {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   // ...
 }
 ```
 
 **클라이언트 컴포넌트에서 인증 처리:**
+
 ```typescript
 // lib/supabase/client.ts의 createClient() 활용
 "use client";
@@ -108,6 +112,7 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=[publishable 또는 anon 키]
 ### shadcn/ui 컴포넌트 추가
 
 기존 컴포넌트가 필요한 경우:
+
 ```bash
 npx shadcn-ui@latest add [component-name]
 ```
